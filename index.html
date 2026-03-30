@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coronas de Zirconia CAD/CAM - Laboratorio Dental Digital</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color AGUA DE CANCÚN - Turquesa Caribeño */
+            --agua-cancun: #00a8b5;      /* Turquesa principal */
+            --agua-claro: #7dd3fc;       /* Azul cielo claro */
+            --agua-oscuro: #0284c7;      /* Azul profundo */
+            --verde-agua: #06b6d4;       /* Verde azulado */
+            --blanco: #ffffff;
+            --gris-claro: #f0f9ff;
+            --dorado: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.98) !important;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 4px 30px rgba(0,168,181,0.2);
+            margin-bottom: 0 !important;
+        }
+
+        .navbar-brand {
+            color: var(--agua-cancun) !important;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            color: var(--agua-oscuro) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1.5rem !important;
+        }
+
+        .nav-link:hover {
+            color: var(--agua-claro) !important;
+            background: rgba(0,168,181,0.1);
+            border-radius: 12px;
+            transform: translateY(-2px);
+        }
+
+
+
+
+
+/* Hover con luz en navbar-brand */
+.navbar-brand {
+    font-size: 1.8rem;
+    transition: all 0.4s ease;
+    position: relative;
+    display: inline-block;
+    color: var(--agua-cancun);
+}
+
+/* Luz sutil tipo glow */
+.navbar-brand::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--agua-cancun), var(--verde-agua));
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: scaleX(0);
+}
+
+/* Hover: cambia color y aparece glow */
+.navbar-brand:hover {
+    color: var(--verde-agua);
+    text-shadow: 0 0 8px var(--agua-cancun), 0 0 15px var(--verde-agua);
+}
+
+.navbar-brand:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+/* Icono del diente 🦷 con efecto ligero */
+.navbar-brand span:first-child {
+    display: inline-block;
+    transition: transform 0.4s ease, text-shadow 0.4s ease;
+}
+
+.navbar-brand:hover span:first-child {
+    transform: rotate(-10deg) scale(1.2);
+    text-shadow: 0 0 12px var(--agua-cancun);
+}
+
+
+
+
+
+
+
+
+        /* HERO */
+/* HERO */
+.hero {
+    position: relative;
+    height: 100vh;
+
+    background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.0)),
+                url("imagenes/portada2.jpeg");
+
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 40px;
+
+    /* 🔥 esto le da más brillo general */
+    filter: brightness(1.2) contrast(1.05);
+}
+
+
+/* Overlay MÁS SUAVE */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    /* menos oscuridad 👇 */
+    background: linear-gradient(to top, rgba(0,0,0,0.4), rgba(0,0,0,0.05));
+}
+
+/* Contenido */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+/* BOTONES */
+.hero-tags {
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 8px 18px;
+    margin: 5px;
+    border-radius: 50px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+/* Hover dinámico */
+.tag:hover {
+    background: #00b4d8;
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* TÍTULO */
+.hero-title h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.hero-title p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+        /* Secciones */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--agua-cancun), var(--verde-agua));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(45deg, var(--agua-claro), var(--verde-agua));
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,168,181,0.4);
+        }
+
+        /* Tarjetas imagen moderna */
+        .card-image-modern {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            height: 320px;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid transparent;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .card-image-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0,168,181,0.9) 0%, 
+                rgba(125,211,252,0.8) 50%, 
+                rgba(6,182,212,0.9) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .card-image-modern .card-body {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            color: white;
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 0.6s ease;
+            text-align: center;
+        }
+
+        .card-image-modern:hover {
+            transform: translateY(-25px) scale(1.03);
+            border-color: var(--agua-claro);
+            box-shadow: 0 40px 100px rgba(0,168,181,0.4);
+        }
+
+        .card-image-modern:hover::before {
+            opacity: 1;
+        }
+
+        .card-image-modern:hover .card-body {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+
+
+
+
+      /* Sección de promociones */
+.promo-section {
+  padding: 120px 0;
+  background: #f0f9ff;
+  position: relative;
+  z-index: 1;
+}
+
+/* Tarjeta principal */
+.promo-card {
+  max-width: 700px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #00a8b5, #06b6d4);
+  border-radius: 25px;
+  padding: 3rem;
+  color: white;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,168,181,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow animado */
+.promo-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #00ffe0, #06b6d4, #00a8b5, #00ffe0);
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: rotateGlow 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Contenido */
+.promo-card * {
+  position: relative;
+  z-index: 1;
+}
+
+.promo-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 40px 100px rgba(0,168,181,0.5);
+}
+
+/* Títulos */
+.promo-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.promo-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.95;
+  margin-bottom: 20px;
+}
+
+/* Precio regular */
+.price-regular {
+  text-decoration: line-through;
+  opacity: 0.8;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #ffe0b2; /* naranja pálido */
+}
+
+/* Precio promocional destacado */
+.price-promo {
+  color: #f59e0b; /* naranja brillante */
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Oferta especial – nuevos clientes */
+.promo-highlight {
+  margin: 25px 0;
+  padding: 1.8rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  transition: transform 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.promo-highlight:hover {
+  transform: translateY(-6px) scale(1.03);
+  background: rgba(255,255,255,0.35);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* Programa de referidos */
+.promo-ref {
+  background: white;
+  color: #0284c7;
+  border-radius: 20px;
+  padding: 2rem;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  margin-top: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.promo-ref:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0,168,181,0.35);
+}
+
+/* Animación de entrada al hacer scroll */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.wow {
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.3s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .promo-section {
+    padding: 80px 0;
+  }
+  .promo-card {
+    padding: 2rem;
+  }
+  .promo-ref {
+    padding: 1.5rem;
+  }
+  .promo-highlight {
+    padding: 1.2rem;
+  }
+  .price-promo {
+    font-size: 1.5rem;
+  }
+}
+
+
+
+
+
+
+
+
+        /* Card proceso arreglado */
+        .card-proceso {
+            background: white;
+            border-radius: 25px;
+            padding: 3.5rem 3rem;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            position: relative;
+            margin-top: 2rem; /* ESPACIO EXTRA */
+        }
+
+        .card-proceso::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--agua-cancun), var(--verde-agua), var(--agua-claro));
+            border-radius: 25px 25px 0 0;
+        }
+
+        .card-proceso:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 35px 90px rgba(0,168,181,0.3);
+        }
+
+        .process-container {
+            position: relative;
+            padding: 3rem 0;
+            margin-top: 2rem; /* MAS ESPACIO */
+        }
+
+        .process-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--agua-claro), var(--verde-agua));
+            border-radius: 3px;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(0,168,181,0.4);
+        }
+
+        .process-step {
+            position: relative;
+            z-index: 2;
+            background: rgba(255,255,255,0.95);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            text-align: center;
+            backdrop-filter: blur(15px);
+        }
+
+        .process-step::before {
+            content: attr(data-step);
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--agua-cancun), var(--verde-agua));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 15px 35px rgba(0,168,181,0.5);
+        }
+
+        .process-step:hover {
+            transform: scale(1.08);
+            background: white;
+            box-shadow: 0 25px 65px rgba(0,168,181,0.3);
+        }
+
+        /* Resto de estilos iguales pero con nuevo color */
+        .card-dental {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(0,168,181,0.1);
+        }
+
+        .card-dental:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 35px 90px rgba(0,168,181,0.25);
+            border-color: var(--agua-cancun);
+        }
+
+        .card-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--agua-cancun), var(--verde-agua));
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 20px 45px rgba(0,168,181,0.5);
+        }
+
+
+
+
+
+
+        /* CARD DENTAL MODERNA */
+.card-dental {
+    background: #fff;
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Línea animada superior */
+.card-dental::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, #00bcd4, transparent);
+    transform: scaleX(0);
+    transition: transform 0.6s ease;
+}
+
+/* Hover general */
+.card-dental:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(0,188,212,0.25);
+}
+
+.card-dental:hover::before {
+    transform: scaleX(1);
+}
+
+/* ICONO */
+.card-icon {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, #00bcd4, #0097a7);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    color: white;
+    transition: all 0.5s ease;
+}
+
+/* Animación del icono */
+.card-dental:hover .card-icon {
+    transform: rotate(360deg) scale(1.1);
+}
+
+/* TITULO */
+.card-dental h4 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* LISTA */
+.card-dental ul {
+    padding-left: 0;
+}
+
+/* ITEMS */
+.card-dental ul li {
+    list-style: none;
+    padding: 0.6rem 0.5rem;
+    margin-bottom: 0.3rem;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+/* Hover por cada renglón */
+.card-dental ul li:hover {
+    background: rgba(0,188,212,0.1);
+    transform: translateX(8px);
+    padding-left: 10px;
+}
+
+/* Efecto en el check */
+.card-dental ul li:hover::before {
+    transform: scale(1.2);
+}
+
+/* CARD IMAGEN MODERNA */
+.card-image-modern {
+    height: 220px;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+/* Overlay */
+.card-image-modern::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+/* Hover imagen */
+.card-image-modern:hover {
+    transform: scale(1.05);
+}
+
+/* TEXTO SOBRE IMAGEN */
+.card-image-modern .card-body {
+    position: absolute;
+    bottom: 0;
+    color: white;
+    padding: 1.2rem;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.card-image-modern:hover .card-body {
+    transform: translateY(-5px);
+}
+
+
+
+
+.card-dental ul li {
+    list-style: none;
+    padding: 0.7rem 0.8rem;
+    margin-bottom: 0.4rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* Línea lateral elegante */
+.card-dental ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 4px;
+    height: 70%;
+    background: #00bcd4;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+
+/* Hover del renglón */
+.card-dental ul li:hover {
+    background: rgba(0, 188, 212, 0.12);
+    transform: translateX(10px);
+    padding-left: 1.2rem;
+}
+
+/* Activar línea lateral */
+.card-dental ul li:hover::before {
+    transform: translateY(-50%) scaleY(1);
+}
+
+/* Efecto en el check (emoji o icono) */
+.card-dental ul li:hover {
+    color: #007c91;
+}
+
+
+
+
+
+
+
+
+
+/* ITEM (cada especificación) */
+.card-dental .row > div {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Línea lateral elegante */
+.card-dental .row > div::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 4px;
+    height: 70%;
+    background: #00bcd4;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+
+/* Hover individual */
+.card-dental .row > div:hover {
+    background: rgba(0, 188, 212, 0.12);
+    transform: translateX(10px) scale(1.02);
+    padding-left: 1.3rem;
+}
+
+/* Activar línea */
+.card-dental .row > div:hover::before {
+    transform: translateY(-50%) scaleY(1);
+}
+
+/* Icono check animado */
+.card-dental .row > div i {
+    transition: all 0.3s ease;
+}
+
+/* Animación del icono */
+.card-dental .row > div:hover i {
+    transform: scale(1.3) rotate(10deg);
+    color: #0097a7 !important;
+}
+
+
+/* Separación visual tipo lista elegante */
+.card-dental .row > div {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.card-dental .row > div:last-child {
+    border-bottom: none;
+}
+
+/* Glow suave al hover */
+.card-dental .row > div:hover {
+    box-shadow: 0 10px 25px rgba(0,188,212,0.15);
+}
+
+
+
+
+/* CONTENEDOR */
+.flujo-digital {
+    text-align: center;
+}
+
+/* TEXTO INTRO */
+.flujo-intro {
+    max-width: 700px;
+    margin: auto;
+    margin-bottom: 3rem;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+/* GRID PASOS */
+.flujo-steps {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* CARD PASO */
+.step {
+    width: 260px;
+    height: 260px;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+/* Overlay oscuro */
+.step .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    transition: 0.4s;
+}
+
+/* CONTENIDO */
+.step .content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem;
+    transition: 0.4s;
+}
+
+/* ICONO */
+.step i {
+    font-size: 2rem;
+    transition: 0.4s;
+}
+
+/* HOVER */
+.step:hover {
+    transform: scale(1.05);
+}
+
+.step:hover .overlay {
+    background: rgba(0,188,212,0.75);
+}
+
+.step:hover i {
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* LISTA */
+.tech-list {
+    max-width: 600px;
+    margin: auto;
+}
+
+/* ITEM */
+.tech-item {
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+/* ICONO */
+.tech-item i {
+    color: #00bcd4;
+    transition: 0.3s;
+}
+
+/* Hover */
+.tech-item:hover {
+    background: rgba(0,188,212,0.1);
+    transform: translateX(10px);
+}
+
+/* Icono animado */
+.tech-item:hover i {
+    transform: scale(1.3);
+}
+
+
+
+        /* Botones */
+        .btn-dental {
+            background: linear-gradient(45deg, var(--verde-agua), var(--agua-claro));
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(6,182,212,0.4);
+        }
+
+        .btn-dental:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(6,182,212,0.6);
+            color: white;
+        }
+
+
+
+
+/* BOTÓN FLOTANTE */
+.whatsapp-float {
+    position: fixed;
+    right: 25px;
+    top: 85%; /* 3/4 de la pantalla */
+    transform: translateY(-50%);
+    width: 65px;
+    height: 65px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 999;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+.whatsapp-float:hover {
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 15px 35px rgba(37,211,102,0.5);
+}
+
+
+
+
+
+/* Contacto Verde Agua */
+.contact-info {
+    background: linear-gradient(135deg, var(--agua-cancun), var(--verde-agua)); /* verde agua brillante */
+    color: var(--blanco);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 25px 60px rgba(0,168,181,0.25);
+    text-align: center;
+}
+
+/* Sutil sombra para resaltar texto */
+.contact-info h2,
+.contact-info p,
+.contact-info-item {
+    text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Items de contacto */
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+/* Iconos con fondo blanco y azul turquesa */
+.contact-info-item i {
+    font-size: 24px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--blanco);
+    color: var(--agua-cancun);
+    box-shadow: 0 0 15px rgba(0,168,181,0.5);
+    transition: 0.3s;
+}
+
+/* Hover dinámico con glow */
+.contact-info-item:hover i {
+    transform: scale(1.2) rotate(8deg);
+    box-shadow: 0 0 30px rgba(0,168,181,0.9);
+}
+
+/* Texto de item */
+.contact-info-item span {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--blanco);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact-info {
+        padding: 40px 20px;
+    }
+    .contact-info-item i {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+
+
+
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(135deg, var(--agua-cancun), var(--verde-agua));
+    color: var(--blanco);
+    padding: 50px 0;
+    box-shadow: 0 -10px 30px rgba(0,168,181,0.25);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Contenedor interno */
+.footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Parte superior: logo + links */
+.footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Logo */
+.footer-logo h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Links */
+.footer-links ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    flex-wrap: wrap;
+    padding-left: 0;
+}
+
+.footer-links ul li a {
+    color: var(--blanco);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Hover con subrayado animado */
+.footer-links ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background: var(--dorado);
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.footer-links ul li a:hover::after {
+    width: 100%;
+}
+
+/* Parte inferior */
+.footer-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .footer-links ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* ANIMACIÓN SUTIL (tipo latido/sumbido) */
+@keyframes whatsappPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* Aplicar animación */
+.whatsapp-float {
+    animation: whatsappPulse 2.5s infinite;
+}
+        
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact-info {
+        padding: 40px 20px;
+    }
+    .contact-info-item i {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero { min-height: 60vh; margin-top: 70px; }
+            .section { padding: 70px 0; }
+            .process-container { padding: 2.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" style="
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+        background: linear-gradient(135deg, var(--agua-cancun), var(--agua-claro)); 
+        display: flex; align-items: center; justify-content: center; z-index: 9999;
+    ">
+        <div class="spinner-border text-white" style="width: 5rem; height: 5rem;" role="status"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                🦷 <span style="color: var(--agua-cancun);">Zirconia</span><span style="color: var(--verde-agua);">Lab</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#proceso">Proceso</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tipos">Tipos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tecnologia">Tecnología</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<!-- Hero - FOTO PRO -->
+<section id="home" class="hero">
+    
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Contenido -->
+    <div class="hero-content">
+        
+        <!-- Botones dinámicos -->
+        <div class="hero-tags">
+            <span class="tag">Precisión</span>
+            <span class="tag">Estética</span>
+            <span class="tag">Rapidez</span>
+        </div>
+
+        <!-- Título abajo -->
+        <div class="hero-title">
+            <h1>Coronas Zirconia CAD/CAM</h1>
+            <p>Flujo digital • Resultados profesionales</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Sección de promociones -->
+<section class="promo-section">
+  <div class="container">
+    <div class="promo-card wow">
+      <h2 class="promo-title">Promoción de Lanzamiento</h2>
+      <p class="promo-subtitle">Coronas de Zirconia CAD/CAM</p>
+
+      <p class="promo-price">
+        Precio regular: <span class="price-regular">$1,300 MXN por unidad</span>
+      </p>
+
+      <div class="promo-highlight">
+        ✨ <strong>Nuevo cliente:</strong> <span class="price-promo">$1,000 MXN por unidad</span> 
+        (primeras 5 coronas)
+      </div>
+
+      <div class="promo-ref">
+        🤝 <strong>Programa de recomendación</strong><br><br>
+        • Recomienda a otro dentista y él obtiene <span class="price-promo">$1,000 MXN por unidad</span> (primeras 5)<br>
+        • Tú recibes <span class="price-promo">$1,000 MXN por unidad</span> adicionales por referirlo
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Proceso - ARREGLADO CON MAS ESPACIO -->
+    <section id="proceso" class="section bg-light reveal">
+        <div class="container">
+            <h2 class="section-title">⚙️ Flujo de Trabajo Completo</h2>
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/paso1.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Recepcion</h4>
+                            <p>Ingreso De Modelos o Archivo STL</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/paso2.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Diseño CAD/CAM</h4>
+                            <p>Modelo Scaneo 3D </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/paso3.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Milling</h4>
+                            <p>Mecanizado De Alta Precision</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/paso4.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Sinterizado</h4>
+                            <p>Fortalecimiento Final</p>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/paso5.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Pulido y acabado</h4>
+                            <p>Refinado Final</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/paso6.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Ajuste</h4>
+                            <p>Verificacion De Oclusión y Contactos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/paso7.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Entrega</h4>
+                            <p>Entrega y Envio Clinico</p>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="col-lg-12">
+                    <!-- PROCESO CON MAS ESPACIO -->
+                    <div class="card-proceso">
+                        <h5 class="mb-5 text-center">6 Pasos de Precisión</h5>
+                        <div class="process-container">
+                            <div class="process-line"></div>
+                            <div class="row g-3 justify-content-center">
+                                <div class="col-auto process-step" data-step="1">
+                                    <div>Recepción</div>
+                                </div>
+                                <div class="col-auto process-step" data-step="2">
+                                    <div>Diseño CAD</div>
+                                </div>
+                                <div class="col-auto process-step" data-step="3">
+                                    <div>Milling</div>
+                                </div>
+                                <div class="col-auto process-step" data-step="4">
+                                    <div>Sinterizado</div>
+                                </div>
+                                <div class="col-auto process-step" data-step="5">
+                                    <div>Pulido y Acabado</div>
+                                </div>
+                                <div class="col-auto process-step" data-step="6">
+                                    <div>Ajuste</div>
+                                </div>
+                                <div class="col-auto process-step" data-step="7">
+                                    <div>Entrega</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resto de secciones igual pero con nuevo color -->
+    <!-- [Mantengo las otras secciones idénticas pero con los nuevos colores aplicados] -->
+
+    
+
+<!-- Tipos de coronas -->
+    <section id="tipos" class="section reveal">
+        <div class="container">
+            <h2 class="section-title">🧪 Tipos de Coronas</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-dental">
+                        <div class="card-icon">
+                            <i class="bi bi-gem"></i>
+                        </div>
+                        
+                        <h4>Monolíticas</h4>
+                        <ul class="list-unstyled">
+                            <li>✔️ Alta resistencia (ideal para molares)</li>
+                            <li>✔️ Fabricadas de un solo bloque</li>
+                            <li>✔️ Menor riesgo de fractura</li>
+                            <li>✔️ Excelente durabilidad</li>
+                            <li>✔️ Acabado pulido o glaseado</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-dental">
+                        <div class="card-icon">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h4>Estratificadas</h4>
+                        <ul class="list-unstyled">
+                            <li>✔️ Alta estética</li>
+                            <li>✔️ Recubrimiento de porcelana</li>
+                            <li>✔️ Mayor translucidez</li>
+                            <li>✔️ Ideales para zona anterior</li>
+                            <li>✔️ Personalización de color</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-dental">
+                        <div class="card-icon">
+                            <i class="bi bi-layers"></i>
+                        </div>
+                        <h4>Multicapa (Multilayer)</h4>
+                        <ul class="list-unstyled">
+                            <li>✔️ Gradiente de color natural</li>
+                            <li>✔️ Transición cervical-incisal</li>
+                            <li>✔️ Balance estética/resistencia</li>
+                            <li>✔️ Fabricación digital avanzada</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/monolitica.jpeg');">
+                        <div class="card-body">
+                            <h4>Monolíticas</h4>
+                            <p>Resistencia máxima molares</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/estratificada.jpeg');">
+                        <div class="card-body">
+                            <h4>Estratificadas</h4>
+                            <p>Estética zona anterior</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/multicapa.jpeg');">
+                        <div class="card-body">
+                            <h4>Multicapa</h4>
+                            <p>Gradiente natural perfecto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+<!-- Especificaciones técnicas -->
+    <section class="section bg-light reveal">
+        <div class="container">
+            <h2 class="section-title">🔬 Especificaciones Técnicas</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card-dental text-center">
+                        <div class="row g-3">
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Material: Zirconia de alta resistencia</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Tecnología CAD/CAM</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Alta precisión marginal</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Ajuste pasivo</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Biocompatibilidad total</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Estabilidad de color</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Baja abrasión al antagonista</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Sinterizado controlado</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Compatible con flujo digital</div>
+                            <div class="col-md-6"><i class="bi bi-check-lg text-success me-2"></i> Repetibilidad en producción</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+    <div class="container">
+        <h2 class="section-title">🖨️ Tecnología Digital 3D</h2>
+
+        <div class="flujo-digital">
+
+            <p class="flujo-intro">
+                Trabajamos con un flujo completamente digital que integra precisión, tecnología avanzada y resultados predecibles en zirconia.
+            </p>
+
+            <div class="flujo-steps">
+
+                <!-- Paso 1 -->
+                <div class="step" style="background-image: url('imagenes/escaneo3d.jpg');">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <i class="bi bi-bounding-box"></i>
+                        <h5>Escaneo 3D</h5>
+                        <p>Captura digital exacta</p>
+                    </div>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="step" style="background-image: url('imagenes/cad.jpg');">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <i class="bi bi-vector-pen"></i>
+                        <h5>Diseño CAD</h5>
+                        <p>Modelado de alta precisión</p>
+                    </div>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="step" style="background-image: url('imagenes/fabricacion.jpg');">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <i class="bi bi-cpu"></i>
+                        <h5>Fabricación CAM</h5>
+                        <p>Producción automatizada</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Lista elegante -->
+            <div class="tech-list mt-5">
+                <div class="tech-item"><i class="bi bi-check-circle-fill"></i> Escaneo 3D de modelos</div>
+                <div class="tech-item"><i class="bi bi-check-circle-fill"></i> Diseño digital (CAD)</div>
+                <div class="tech-item"><i class="bi bi-check-circle-fill"></i> Fabricación automatizada en zirconia</div>
+                <div class="tech-item"><i class="bi bi-check-circle-fill"></i> Control de precisión en cada etapa</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+    <!-- Precios y entrega -->
+    <section class="section bg-light reveal">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="card-dental text-center h-100">
+                        <div class="card-icon">
+                            <i class="bi bi-currency-exchange"></i>
+                        </div>
+                        <h3 class="text-success mb-4 fs-1">$1300 <small class="fs-5">MXN</small></h3>
+                        <h5>Corona de Zirconia</h5>
+                        <ul class="list-unstyled mt-4">
+                            <li>Monolítica: desde $1300</li>
+                            <li>Estratificada: desde $1300</li>
+                            <li><small>Precio puede variar según el tipo de trabajo</small></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card-dental text-center h-100">
+                        <div class="card-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h3 class="text-warning mb-4">⏳ 1-3 días</h3>
+                        <h5>Entrega Estándar</h5>
+                        <p class="mt-4">Días hábiles</p>
+                        <div class="mt-4">
+                            <span class="badge bg-success fs-5 px-3 py-2">⚡ Servicio urgente disponible</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card-dental text-center h-100">
+                        <div class="card-icon">
+                            <i class="bi bi-check2-all"></i>
+                        </div>
+                        <h5>Tu trabajo incluye</h5>
+                        <ul class="list-unstyled mt-4">
+                            <li>✔️ Corona terminada</li>
+                            <li>✔️ Ajuste básico</li>
+                            <li>✔️ Pulido / glaseado</li>
+                            <li>✔️ Color estándar o especificado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<a  href="https://wa.me/5213313672667?text=Hola,%20quiero%20enviar%20mi%20caso%20de%20corona%20zirconia.%20vi tu informacion en el sitio web." target="_blank" class="whatsapp-float">
+    <i class="bi bi-whatsapp"></i>
+</a>
+
+
+<!-- Contacto -->
+    <section id="contacto" class="section reveal">
+        <div class="container">
+            <h2 class="section-title mb-5">📲 Envía tu caso</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div style="height: 600px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2);">
+                        <iframe src="https://maps.google.com/maps?q=Guadalajara,Jalisco,Mexico&z=12&output=embed"
+                            style="border:0; width: 100%; height: 100%;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Envía tu caso hoy</h4>
+                        <p class="mb-4">Mándanos tu archivo STL o agenda recolección de tu modelo físico.</p>
+                        
+                        <div class="d-grid gap-3">
+                            <a href="https://wa.me/5213313672667?text=Hola,%20quiero%20enviar%20mi%20caso%20de%20corona%20zirconia.%20vi tu informacion en el sitio web." class="btn btn-success btn-lg" target="_blank">
+                                <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                            </a>
+                            
+                            
+                        </div>
+
+                        <hr class="my-4 bg-white opacity-25">
+
+                        <div class="contact-info-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <div>
+                                <h6>Dirección</h6>
+                                <p class="mb-0">Zona Metropolitana De Guadalajara<br>Guadalajara Jal., Mexico</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <i class="bi bi-telephone-fill"></i>
+                            <div>
+                                <h6>Teléfono</h6>
+                                <p class="mb-0">+52 3310648347<br>+52 3313990776</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <i class="bi bi-clock-fill"></i>
+                            <div>
+                                <h6>Horario</h6>
+                                <p class="mb-0">Lun-Vie: 9:00 - 18:00<br>Sábado y Domingo cerrado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+
+
+
+    <!-- [Continúo con todas las secciones pero con COLOR AGUA CANCÚN] -->
+
+    <!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <h3>Laboratorio Dental Digital</h3>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#promocion">Promociones</a></li>
+                    <li><a href="#proceso">Proceso</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Laboratorio Dental Digital. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => preloader.style.display = 'none', 500);
+        });
+
+        // Smooth scroll + navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(anchor.getAttribute('href')).scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Parallax hero
+        window.addEventListener('scroll', () => {
+            document.querySelector('.hero').style.transform = 
+                `translateY(${window.pageYOffset * 0.4}px)`;
+        });
+    </script>
+</body>
+</html>

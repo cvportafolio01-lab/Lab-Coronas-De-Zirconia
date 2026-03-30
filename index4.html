@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coronas de Zirconia CAD/CAM - Laboratorio Dental Digital</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color AGUA DE CANCÚN */
+            --agua-cancun: #00a8b5;
+            --agua-claro: #7dd3fc;
+            --agua-oscuro: #0284c7;
+            --verde-agua: #06b6d4;
+            --blanco: #ffffff;
+            --gris-claro: #f0f9ff;
+            --dorado: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.98) !important;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 4px 30px rgba(0,168,181,0.2);
+        }
+
+        .navbar-brand { color: var(--agua-cancun) !important; font-weight: 700; font-size: 1.8rem; }
+        .nav-link { color: var(--agua-oscuro) !important; font-weight: 500; transition: all 0.3s ease; padding: 0.75rem 1.5rem !important; }
+        .nav-link:hover { color: var(--agua-claro) !important; background: rgba(0,168,181,0.1); border-radius: 12px; transform: translateY(-2px); }
+
+        /* Hero - SOLO FOTO */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,168,181,0.3), rgba(125,211,252,0.2)), 
+                        url('imagenes/portada1.jpeg') center/cover no-repeat fixed;
+            min-height: 70vh;
+            position: relative;
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); z-index: 1; }
+
+        .hero-title {
+            position: relative; z-index: 2; text-align: center; color: white; animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero-title h1 {
+            font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; text-shadow: 4px 4px 12px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, var(--agua-claro), white); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* Secciones */
+        .section { padding: 100px 0; }
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; text-align: center; margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--agua-cancun), var(--verde-agua)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 6px; background: linear-gradient(45deg, var(--agua-claro), var(--verde-agua));
+            border-radius: 4px; box-shadow: 0 4px 15px rgba(0,168,181,0.4);
+        }
+
+        /* Tarjetas imagen */
+        .card-image-modern {
+            position: relative; border-radius: 30px; overflow: hidden; height: 320px;
+            background-size: cover; background-position: center; border: 3px solid transparent;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .card-image-modern::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(0,168,181,0.9), rgba(125,211,252,0.8), rgba(6,182,212,0.9));
+            opacity: 0; transition: opacity 0.5s ease; z-index: 1;
+        }
+
+        .card-image-modern .card-body {
+            position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
+            justify-content: center; padding: 3rem; color: white; transform: translateY(40px); opacity: 0;
+            transition: all 0.6s ease; text-align: center;
+        }
+
+        .card-image-modern:hover {
+            transform: translateY(-25px) scale(1.03); border-color: var(--agua-claro);
+            box-shadow: 0 40px 100px rgba(0,168,181,0.4);
+        }
+
+        .card-image-modern:hover::before { opacity: 1; }
+        .card-image-modern:hover .card-body { transform: translateY(0); opacity: 1; }
+
+        /* Card proceso */
+        .card-proceso {
+            background: white; border-radius: 25px; padding: 3.5rem 3rem; box-shadow: 0 25px 70px rgba(0,0,0,0.12);
+            transition: all 0.4s ease; position: relative; margin-top: 3rem;
+        }
+
+        .card-proceso::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+            background: linear-gradient(90deg, var(--agua-cancun), var(--verde-agua), var(--agua-claro));
+            border-radius: 25px 25px 0 0;
+        }
+
+        .card-proceso:hover { transform: translateY(-10px); box-shadow: 0 35px 90px rgba(0,168,181,0.3); }
+
+        .process-container { position: relative; padding: 3rem 0; margin-top: 2rem; }
+        .process-line {
+            position: absolute; top: 50%; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, var(--agua-claro), var(--verde-agua)); border-radius: 3px; z-index: 1;
+            box-shadow: 0 4px 15px rgba(0,168,181,0.4);
+        }
+
+        .process-step {
+            position: relative; z-index: 2; background: rgba(255,255,255,0.95); padding: 2.5rem 1.5rem;
+            border-radius: 20px; box-shadow: 0 15px 45px rgba(0,0,0,0.1); transition: all 0.5s ease; text-align: center;
+            backdrop-filter: blur(15px);
+        }
+
+        .process-step::before {
+            content: attr(data-step); position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 60px; background: linear-gradient(135deg, var(--agua-cancun), var(--verde-agua));
+            color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.2rem; box-shadow: 0 15px 35px rgba(0,168,181,0.5);
+        }
+
+        .process-step:hover { transform: scale(1.08); background: white; box-shadow: 0 25px 65px rgba(0,168,181,0.3); }
+
+        /* Cards normales */
+        .card-dental {
+            background: white; border-radius: 25px; padding: 3rem 2.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); border: 1px solid rgba(0,168,181,0.1);
+        }
+
+        .card-dental:hover { transform: translateY(-15px); box-shadow: 0 35px 90px rgba(0,168,181,0.25); border-color: var(--agua-cancun); }
+
+        .card-icon {
+            width: 100px; height: 100px; background: linear-gradient(135deg, var(--agua-cancun), var(--verde-agua));
+            border-radius: 25px; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem;
+            font-size: 2.5rem; color: white; box-shadow: 0 20px 45px rgba(0,168,181,0.5);
+        }
+
+        /* Botones */
+        .btn-dental {
+            background: linear-gradient(45deg, var(--verde-agua), var(--agua-claro)); border: none; padding: 1.2rem 3rem;
+            font-size: 1.1rem; font-weight: 600; border-radius: 50px; color: white; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 1rem; transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(6,182,212,0.4);
+        }
+
+        .btn-dental:hover { transform: translateY(-5px); box-shadow: 0 25px 60px rgba(6,182,212,0.6); color: white; }
+
+        /* Contacto */
+        .contact-info {
+            background: linear-gradient(135deg, var(--agua-oscuro), var(--agua-cancun)); color: var(--blanco);
+            padding: 3.5rem; border-radius: 30px; box-shadow: 0 30px 80px rgba(0,168,181,0.4);
+        }
+
+        .contact-info-item {
+            display: flex; align-items: center; gap: 20px; margin-bottom: 2rem; transition: .4s;
+            padding: 1.5rem; border-radius: 20px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+        }
+
+        .contact-info-item:hover { background: rgba(255,255,255,0.25); transform: translateX(15px); }
+
+        .contact-info-item i {
+            font-size: 2.2rem; width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.3);
+            color: var(--agua-cancun); display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 25px rgba(0,168,181,0.6);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); } }
+
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero { min-height: 60vh; margin-top: 70px; }
+            .section { padding: 70px 0; }
+            .process-container { padding: 2.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,var(--agua-cancun),var(--agua-claro));display:flex;align-items:center;justify-content:center;z-index:9999;">
+        <div class="spinner-border text-white" style="width:5rem;height:5rem;" role="status"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">🦷 <span style="color:var(--agua-cancun);">Zirconia</span><span style="color:var(--verde-agua);">Lab</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#proceso">Proceso</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tipos">Tipos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#especificaciones">Especs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tecnologia">Tecnología</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#precios">Precios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero SOLO FOTO -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-title">
+            <h1>Coronas Zirconia<br>CAD/CAM</h1>
+            <p>Alta Precisión • Entregas Rápidas</p>
+        </div>
+    </section>
+
+    <!-- 2. PROCESO -->
+    <section id="proceso" class="section bg-light reveal">
+        <div class="container">
+            <h2 class="section-title">⚙️ Cómo Trabajamos</h2>
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/cadcam.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Envío Digital</h4>
+                            <p>Archivo STL (escáner intraoral)<br>Diseño digital CAD</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card-image-modern" style="background-image: url('imagenes/disco.jpeg');">
+                        <div class="card-body">
+                            <h4>🔹 Envío Físico</h4>
+                            <p>Modelo en yeso<br>Escaneo 3D por nosotros</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="card-proceso">
+                        <h5 class="mb-5 text-center">Flujo Completo Digital</h5>
+                        <div class="process-container">
+                            <div class="process-line"></div>
+                            <div class="row g-3 justify-content-center">
+                                <div class="col-auto process-step" data-step="1">Recepción</div>
+                                <div class="col-auto process-step" data-step="2">Diseño CAD</div>
+                                <div class="col-auto process-step" data-step="
